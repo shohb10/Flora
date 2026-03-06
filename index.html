@@ -4,10 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FLORA - Your AI Plant Doctor</title>
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modal-title">Welcome to FLORA</h2>
+            <p id="modal-desc">Sign in to start diagnosing your plants</p>
+            <input type="email" id="email" class="auth-input" placeholder="Email Address">
+            <input type="password" id="password" class="auth-input" placeholder="Password">
+            <button class="auth-submit" id="authSubmitBtn">Login / Sign Up</button>
+            <p id="toggleAuth" class="toggle-text">Don't have an account? Switch Mode</p>
+            <button class="close-modal" id="closeAuth">Close</button>
+        </div>
+    </div>
 
     <header>
         <div class="logo-container">
@@ -17,15 +29,14 @@
         <nav class="nav-links">
             <a href="#home">Home</a>
             <a href="#features">Features</a>
-            <a href="#how-it-works">How it works</a>
-            <button class="nav-btn">Get Started</button>
+            <button class="nav-btn" id="openAuthBtn">Get Started</button>
         </nav>
     </header>
 
     <section class="hero" id="home">
         <div class="main-container">
-            <h1 class="main-title">AI Plant Doctor — <span>Diagnosis & Care Plans</span></h1>
-            <p class="sub-title">Instantly identify plant diseases and get professional treatment protocols using advanced AI technology.</p>
+            <h1 class="main-title">AI Plant Doctor — <span>Diagnosis & Care</span></h1>
+            <p class="sub-title">Upload a photo of your sick plant and get professional AI diagnosis instantly.</p>
             
             <div class="upload-card">
                 <i class="fas fa-cloud-upload-alt upload-icon"></i>
@@ -33,7 +44,7 @@
                 <p>Drag & drop or click to select a clear image</p>
                 
                 <input type="file" id="file-input" hidden accept="image/*">
-                <button class="select-btn" onclick="document.getElementById('file-input').click()">
+                <button class="select-btn" id="selectBtn">
                     <i class="fas fa-camera"></i> Select Photo
                 </button>
                 
@@ -45,64 +56,24 @@
                     Start AI Diagnosis <i class="fas fa-magic"></i>
                 </button>
             </div>
-        </div>
-    </section>
 
-    <section class="features" id="features">
-        <h2 class="section-label">Features</h2>
-        <h2 class="section-title">Everything you need to care for your plants</h2>
-        <div class="features-grid">
-            <div class="feature-box">
-                <i class="fas fa-microscope"></i>
-                <h3>AI Diagnosis</h3>
-                <p>Professional grade pathology analysis for over 100+ plant species.</p>
-            </div>
-            <div class="feature-box">
-                <i class="fas fa-clipboard-list"></i>
-                <h3>Care Protocols</h3>
-                <p>Customized treatment plans including watering and fertilizer schedules.</p>
-            </div>
-            <div class="feature-box">
-                <i class="fas fa-bell"></i>
-                <h3>Smart Reminders</h3>
-                <p>Never forget to water your plants with intelligent notifications.</p>
+            <div id="result-display" class="result-card">
+                <div class="result-header">
+                    <i class="fas fa-notes-medical"></i>
+                    <h3>Diagnosis Report</h3>
+                </div>
+                <div class="result-body">
+                    <p><strong>Condition:</strong> <span id="diag-name">Checking...</span></p>
+                    <p><strong>Treatment:</strong> <span id="diag-treat">...</span></p>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="comparison">
-        <h2 class="section-label">Results</h2>
-        <h2 class="section-title">See the Difference</h2>
-        <div class="comparison-container">
-            <div class="compare-card">
-                <img src="img/unnamed.jpg" alt="Before">
-                <!-- <span class="label sick">Before (Sick)</span> -->
-            </div>
-            <!-- <div class="compare-card">
-                <img src="https://via.placeholder.com/400x300/dcfce7/166534?text=Healthy+Plant" alt="After">
-                <span class="label healthy">After (Treated)</span>
-            </div> -->
-        </div>
-    </section>
-
-    <div class="floating-chat">
+    <div class="floating-chat" id="chatBtn">
         <i class="fas fa-comment-dots"></i>
     </div>
 
-    <script>
-        const fileInput = document.getElementById('file-input');
-        const preview = document.getElementById('image-preview');
-        const analyzeBtn = document.getElementById('analyze-btn');
-
-        fileInput.onchange = (e) => {
-            const [file] = fileInput.files;
-            if (file) {
-                preview.src = URL.createObjectURL(file);
-                preview.parentElement.style.display = 'block';
-                analyzeBtn.disabled = false;
-                analyzeBtn.classList.add('active');
-            }
-        };
-    </script>
+    <script src="file.js"></script>
 </body>
 </html>

@@ -3,75 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLORA - Your AI Plant Doctor</title>
+    <title>FLORA - AI Plant Doctor</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-    <div id="authModal" class="modal">
-        <div class="modal-content">
-            <h2 id="modal-title">Welcome to FLORA</h2>
-            <p id="modal-desc">Sign in to start diagnosing your plants</p>
-            <input type="email" id="email" class="auth-input" placeholder="Email Address">
-            <input type="password" id="password" class="auth-input" placeholder="Password">
-            <button class="auth-submit" id="authSubmitBtn">Login / Sign Up</button>
-            <p id="toggleAuth" class="toggle-text">Don't have an account? Switch Mode</p>
-            <button class="close-modal" id="closeAuth">Close</button>
-        </div>
-    </div>
+<body class="light">
 
     <header>
         <div class="logo-container">
-            <img src="img/logo.jpeg" alt="FLORA Logo">
-            <span>FLORA</span>
+            
+            <a href="#home"><img src="img/logo.jpeg" alt="FLORA Logo"></a>
         </div>
         <nav class="nav-links">
             <a href="#home">Home</a>
-            <a href="#features">Features</a>
-            <button class="nav-btn" id="openAuthBtn">Get Started</button>
+            <a href="#help">How it Works</a>
+            <button class="nav-btn" id="openAuthBtn">Login / Join</button>
+            <button id="darkToggle" class="nav-btn">🌙</button>
         </nav>
     </header>
 
     <section class="hero" id="home">
-        <div class="main-container">
-            <h1 class="main-title">AI Plant Doctor — <span>Diagnosis & Care</span></h1>
-            <p class="sub-title">Upload a photo of your sick plant and get professional AI diagnosis instantly.</p>
-            
-            <div class="upload-card">
+        <div class="brand-display">
+            <h1 class="flora-main-head">FLORA</h1>
+            <p class="brand-tagline">ADVANCED BOTANICAL ANALYSIS</p>
+        </div>
+        <h1 class="main-title">Smart AI <span>Plant Diagnosis</span></h1>
+        
+        <div class="upload-card">
+            <div class="trial-badge">1 Free Check Available</div>
+            <div id="upload-prompt" class="flex-center">
                 <i class="fas fa-cloud-upload-alt upload-icon"></i>
-                <h3>Upload your plant photo</h3>
-                <p>Drag & drop or click to select a clear image</p>
-                
+                <h3>Select Plant Photo</h3>
+                <button class="nav-btn" id="selectBtn" style="margin-top:15px;">Choose File</button>
                 <input type="file" id="file-input" hidden accept="image/*">
-                <button class="select-btn" id="selectBtn">
-                    <i class="fas fa-camera"></i> Select Photo
-                </button>
-                
-                <div id="preview-container">
-                    <img id="image-preview" src="" alt="Preview">
-                </div>
-
-                <button id="analyze-btn" class="analyze-btn" disabled>
-                    Start AI Diagnosis <i class="fas fa-magic"></i>
-                </button>
             </div>
 
-            <div id="result-display" class="result-card">
-                <div class="result-header">
-                    <i class="fas fa-notes-medical"></i>
-                    <h3>Diagnosis Report</h3>
+            <div id="preview-container" style="display:none; width: 100%; position: relative;">
+                <button id="remove-img-btn" class="exit-btn"><i class="fas fa-times"></i></button>
+                <div class="img-wrapper">
+                    <img id="image-preview" src="" alt="Preview">
                 </div>
-                <div class="result-body">
-                    <p><strong>Condition:</strong> <span id="diag-name">Checking...</span></p>
-                    <p><strong>Treatment:</strong> <span id="diag-treat">...</span></p>
+            </div>
+            
+            <div class="progress-container" id="progress-container" style="display:none;">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <button id="analyze-btn" class="analyze-btn" disabled>Analyze Now <i class="fas fa-magic"></i></button>
+        </div>
+
+        <div id="result-display" class="result-card" style="display:none;">
+            <div class="result-grid">
+                <div class="res-item">
+                    <label>CONDITION</label>
+                    <span id="diag-name">Checking...</span>
+                </div>
+                <div class="res-item">
+                    <label>TREATMENT</label>
+                    <span id="diag-treat">...</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="floating-chat" id="chatBtn">
-        <i class="fas fa-comment-dots"></i>
+    <section class="help-section" id="help">
+        <h2 class="main-title">Professional <span>Plant Care</span></h2>
+        <div class="help-container">
+            <div class="help-card">
+                <div class="step-num">1</div>
+                <div class="img-placeholder"><i class="fas fa-camera"></i></div>
+                <h3>Capture</h3>
+                <p>Take a photo of the plant.</p>
+            </div>
+            <div class="help-card">
+                <div class="step-num">2</div>
+                <div class="img-placeholder"><i class="fas fa-robot"></i></div>
+                <h3>Analyze</h3>
+                <p>AI scans for diseases.</p>
+            </div>
+            <div class="help-card">
+                <div class="step-num">3</div>
+                <div class="img-placeholder"><i class="fas fa-file-medical"></i></div>
+                <h3>Report</h3>
+                <p>Get instant advice.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="chatBtn" class="chat-btn"><i class="fas fa-comment-dots"></i></div>
+    
+    <div id="chatBox" class="chat-box" style="display:none;">
+        <div class="chat-header">
+            <span>FLORA AI Botanist</span>
+            <button id="clearChatBtn" class="clear-btn">Clear</button>
+        </div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <div class="chat-input">
+            <button id="micBtn" class="mic-btn"><i class="fas fa-microphone"></i></button> 
+            <input type="text" id="chatInput" placeholder="Ask follow-up...">
+            <button id="sendBtn" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
     </div>
 
     <script src="file.js"></script>
